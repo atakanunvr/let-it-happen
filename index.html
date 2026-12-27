@@ -1,18 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#110d19">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23271a34' stroke='%23c7a7d9'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23c7a7d9'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ef703f'/%3E%3C/svg%3E">
-<title>Let It Happen · ASCII Pikap</title>
+<title>Yeni Yıl Dileğim · ASCII Pikap</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--gold:#ffd992;--ink:#f8e9e0;--dim:#c3afc7}
 body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:14px;color:var(--ink);background:radial-gradient(ellipse at 58% 35%,#382234 0,#211529 34%,#0e0b15 78%);font:14px "Segoe UI",system-ui,sans-serif}
 main{width:min(100%,630px,calc((100svh - 128px)*.747));min-width:min(335px,100%);margin:auto}
 #art{display:block;width:100%;height:auto;aspect-ratio:490/656;border-radius:9px;background:#211328;box-shadow:0 0 0 1px #edc3df28,0 16px 54px #08050cc9}
-#art:fullscreen{object-fit:contain;background:#0c0911;border-radius:0}
+.stage:fullscreen{display:grid;place-items:center;background:#0c0911}
+.stage:fullscreen .picture{width:min(100vw,100dvh * 490 / 656)}
+.stage:fullscreen #art{border-radius:0}
 nav{display:flex;align-items:center;gap:7px;margin:14px 0 10px}
 button{appearance:none;border:1px solid #d2b4ec30;background:#2a2034;color:var(--ink);font:600 13px "Segoe UI",system-ui,sans-serif;line-height:1;min-width:0;flex:1;min-height:41px;padding:0 9px;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:9px;cursor:pointer;white-space:nowrap;transition:background .16s}
 button:disabled{opacity:.55;cursor:default}
@@ -31,27 +33,90 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:9px;col
 #status.warning{color:var(--gold)}
 a{color:#f5d3b0;white-space:nowrap;text-underline-offset:3px;text-decoration-color:#c0967677}a:hover{text-decoration-color:currentColor}
 audio{width:100%;height:32px;display:block;margin-top:10px}
+.stage,.picture{position:relative}
+#photoTargets button{position:absolute;min-height:0;padding:0;background:transparent;border:0;border-radius:1px;cursor:zoom-in;touch-action:manipulation}
+#photoTargets button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(hover:hover){#photoTargets button:hover{box-shadow:0 0 0 1px var(--gold),0 0 18px #ffcd8870;background:#ffecc710}}
+html:has(#viewer[open]){overflow:hidden}
+#viewer{padding:0;border:0;background:transparent;color:var(--ink);width:min(94vw,1110px);height:min(96dvh,1100px);max-height:100dvh;max-width:100vw;overscroll-behavior:contain}
+#viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px}
+#viewer::backdrop{background:#110916ef;backdrop-filter:blur(12px)}
+#viewer header,#viewer .pager{display:flex;align-items:center;gap:14px;padding:4px 8px}
+#viewer h2{display:flex;align-items:center;gap:11px;margin:0 auto 0 0;color:#ffe1c1;font:italic 24px Georgia,serif}
+#viewer h2 svg{width:23px;height:22px;fill:#ff8695;stroke:none}
+#viewer button{border-radius:50%;flex:0 0 46px;height:46px;background:#382135;border-color:#c2917980;color:#ffdfbb;touch-action:manipulation}
+#viewer button:hover{color:#32192b;background:var(--gold)}
+#viewer button svg{width:21px;height:21px}
+#photoWell{container-type:size;display:grid;place-items:center;touch-action:pan-y pinch-zoom;user-select:none;min-height:0;grid-template:100% / 100%}
+#fullPhoto{display:block;max-width:calc(100% - 20px);max-height:calc(100% - 20px);object-fit:contain;box-shadow:0 0 0 4px #f9dbb7,0 0 0 6px #7a473b,0 14px 36px #08040b99;pointer-events:none}
+#fullPhoto.sideways{transform:rotate(90deg);max-width:calc(100cqh - 20px);max-height:calc(100cqw - 20px)}
+.pager{justify-content:center}
+#photoNumber{font:16px Consolas,monospace;color:var(--gold);text-align:center;min-width:90px;letter-spacing:.08em}
+@media(max-height:480px){#viewer[open]{gap:0;grid-template-rows:1fr}#viewer header,#viewer .pager{position:absolute;z-index:1}#viewer header{right:0;top:0}#viewer h2{position:absolute;clip-path:inset(50%)}#viewer .pager{bottom:0;left:50%;transform:translateX(-50%);background:#130b1dd9;border-radius:50px}#photoWell{margin-bottom:56px}}
+#opening{position:absolute;inset:0;border-radius:9px;background:linear-gradient(#160b1e22,#190d22a8 48%,#160a1d33);display:grid;place-items:center}
+.wish{width:min(91%,414px);text-align:center;padding:24px clamp(14px,4vw,28px) 28px;border:1px solid #dda16c;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#532945,#28162f 73%);box-shadow:inset 0 0 0 5px #311a32,inset 0 0 0 6px #faca9636,0 12px 38px #110510ba}
+.heart{display:block;width:142px;height:36px;margin:auto;stroke:none;fill:#ffcd83}
+.wish p{color:#f1c59b;letter-spacing:.23em;font:bold 11px Consolas,monospace;margin:10px 0}
+.wish h1{font:italic 400 clamp(22px,6.3vw,32px)/1.16 Georgia,serif;color:#fff1e2;margin:0 0 22px}
+.wish button{width:100%;font-weight:500;font-size:clamp(13px,3.8vw,15px);padding:13px 8px;color:#ffe6cd;background:#48283f;border-color:#ae705e;white-space:normal;line-height:1.28}
+.wish button+button{margin-top:10px}
+.wish button:hover,.wish button:focus-visible{background:#ffd295;color:#351933}
+main:has(#opening){width:min(100%,630px,calc((100svh - 36px)*.747))}
 [hidden]{display:none!important}
 @media(max-width:430px),(max-height:630px){body{padding:8px}nav{gap:4px;margin:10px 0 7px}button{font-size:12px;gap:4px;padding:0 4px}#expand{flex-basis:36px}footer{font-size:11px}}
 </style>
 </head>
 <body>
 <main>
-<canvas id="art" width="980" height="1312" role="img" aria-label="A silver ball rolls over rippling purple vinyl under a golden lamp. Three pixel portraits sit on a shelf behind the turntable."></canvas>
-<nav aria-label="Turntable">
-<button id="toggle"><svg viewBox="0 0 24 24" fill="currentColor" style="fill:currentColor"><path class="play" d="M6 4l14 8-14 8z"/><path class="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg><span>Start</span></button>
-<button id="choose" title="Choose a local audio file"><svg viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="5.5" cy="18" rx="3.5" ry="3"/><ellipse cx="17.5" cy="16" rx="3.5" ry="3"/></svg>Audio</button>
+<div class="stage">
+<div class="picture">
+<canvas id="art" width="980" height="1312" role="img" aria-label="Altın ışıkta mor plağın dalgalı olukları üzerinde yuvarlanan gümüş bir top. Arkadaki üç çerçevede fotoğraflarımız."></canvas>
+<div id="photoTargets" hidden></div>
+</div>
+<dialog id="viewer" aria-labelledby="albumTitle" lang="tr">
+  <header>
+    <h2 id="albumTitle"><svg viewBox="0 0 11 10" aria-hidden="true"><path d="M1 1h3v1h1v1h1V2h1V1h3v1h1v3h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2V6H1V5H0V2h1z"/></svg>Anılarımız</h2>
+    <button id="closePhoto" aria-label="Fotoğrafı kapat" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </header>
+  <div id="photoWell"><img id="fullPhoto" alt="" draggable="false"></div>
+  <div class="pager">
+    <button id="prevPhoto" aria-label="Önceki fotoğraf" aria-keyshortcuts="ArrowLeft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg></button>
+    <span id="photoNumber" role="status" aria-atomic="true"></span>
+    <button id="nextPhoto" aria-label="Sonraki fotoğraf" aria-keyshortcuts="ArrowRight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l7 7-7 7"/></svg></button>
+  </div>
+</dialog>
+<section id="opening" aria-labelledby="question">
+  <div class="wish">
+    <svg class="heart" viewBox="0 0 142 36" aria-hidden="true" shape-rendering="crispEdges">
+      <path d="M3 18h24v1H3zm112 0h24v1h-24zM37 11h2v5h5v3h-5v5h-2v-5h-5v-3h5zm66 0h2v5h5v3h-5v5h-2v-5h-5v-3h5zM48 5h3v3h-3zm43 0h3v3h-3z"/>
+      <path fill="#ff8292" d="M57 3h10v4h8V3h10v4h4v11h-4v4h-4v4h-4v4h-4v4h-4v-4h-4v-4h-4v-4h-4v-4h-4V7h4z"/>
+      <path fill="#ffded0" d="M57 8h4v7h-4zm4-2h5v3h-5z"/>
+      <path fill="#d64e73" d="M85 10h4v8h-4v4h-4v4h-4v4h-4v4h-4v-5h4v-4h4v-4h4v-5h4z"/>
+    </svg>
+    <p>YENİ YIL DİLEĞİ</p>
+    <h1 id="question">Bu yıldan ne beklersin?</h1>
+    <button type="button">Seninle her yılım güzel olacak</button>
+    <button type="button">Birlikte daha nice yıllara</button>
+  </div>
+</section>
+</div>
+<div id="controls" hidden>
+<nav aria-label="Pikap">
+<button id="toggle"><svg viewBox="0 0 24 24" fill="currentColor" style="fill:currentColor"><path class="play" d="M6 4l14 8-14 8z"/><path class="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg><span>Oynat</span></button>
+<button id="choose" title="Cihazından bir ses dosyası seç"><svg viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="5.5" cy="18" rx="3.5" ry="3"/><ellipse cx="17.5" cy="16" rx="3.5" ry="3"/></svg>Ses seç</button>
 <input id="file" type="file" accept="audio/*" hidden>
-<button id="record" title="Save a 20-second WebM. Click again to finish early."><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg><span>WebM</span></button>
-<button id="expand" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+<button id="record" title="20 saniyelik WebM kaydet. Erken bitirmek için tekrar bas."><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg><span>WebM</span></button>
+<button id="expand" aria-label="Tam ekran" title="Tam ekran"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
 </nav>
-<footer><span id="status" role="status">Tap or press a key to start</span><a href="https://www.youtube.com/watch?v=pFptt7Cargc" target="_blank" rel="noopener noreferrer">Let It Happen ↗</a></footer>
+<footer><span id="status" role="status"></span><a href="https://www.youtube.com/watch?v=pFptt7Cargc" target="_blank" rel="noopener noreferrer">Let It Happen ↗</a></footer>
 <audio id="audio" src="./music.mp3" preload="none" controls hidden></audio>
+</div>
 </main>
 <script>
 'use strict';
 // Site-relative images. Each missing photo leaves one generated scene in place.
-const photos = ['./assets/photo-1.png','./assets/photo-2.png','./assets/photo-3.png'];
+const photoOrder = [1,3,2,4,5,6,7,8];
+const photos = photoOrder.map(n=>'./assets/photo-'+n+'.png');
 const $ = id => document.getElementById(id);
 const art=$('art'), out=art.getContext('2d',{alpha:false});
 const W=490,H=656,S=2, TAU=Math.PI*2;
@@ -102,6 +167,75 @@ function pixelScene(i){
   c=ctx;return a;
 }
 const frames=[[188,94,91,102,-.054],[302,88,104,116,.022],[419,93,96,105,.054]];
+const descriptions=[
+  'Sıcak ışıkta deri ceketli bir portre',
+  'Elinde küçük bir hediye kutusu tutan bir portre',
+  'Bir masada yan yana, ellerimiz çenemizde',
+  'Kafede yan yana çektiğimiz bir fotoğraf',
+  'Yürüyen merdivende aynadaki yansımamız',
+  'Birbirimize sarılan ellerimiz',
+  'Kafede birlikte gülümserken',
+  'Pembe ışıkta yanak yanağa'
+];
+const viewer=$('viewer'),photoWell=$('photoWell'),fullPhoto=$('fullPhoto');
+let albumIndex=0,swipe=null;
+function displayPhoto(index){
+  albumIndex=(index+photoOrder.length)%photoOrder.length;
+  const id=photoOrder[albumIndex];
+  fullPhoto.alt=descriptions[id-1];
+  // The last shelf crop is rotated clockwise. Keep its full JPEG lossless.
+  fullPhoto.classList.toggle('sideways',id===8);
+  fullPhoto.src='./assets/photo-'+id+'.jpg';
+  $('photoNumber').textContent=String(albumIndex+1).padStart(2,'0')+' / '+String(photoOrder.length).padStart(2,'0');
+}
+const targets=frames.map(([x,y,w,h,angle])=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.setAttribute('aria-haspopup','dialog');
+  button.setAttribute('aria-controls','viewer');
+  Object.assign(button.style,{
+    left:(x-w/2)*100/W+'%',top:(y-h/2)*100/H+'%',
+    width:w*100/W+'%',height:h*100/H+'%',transform:'rotate('+angle+'rad)'
+  });
+  // A five-second shelf change can land between pressing and releasing.
+  let pressed;
+  button.onpointerdown=()=>{pressed=button.dataset.index};
+  button.onpointercancel=()=>{pressed=undefined};
+  button.onclick=e=>{
+    if(!started||viewer.open)return;
+    // The modal restores this frame synchronously when it closes.
+    button.focus({preventScroll:true});
+    displayPhoto(Number(e.detail && pressed!==undefined?pressed:button.dataset.index));
+    pressed=undefined;
+    viewer.showModal();
+  };
+  $('photoTargets').append(button);
+  return button;
+});
+$('closePhoto').onclick=()=>viewer.close();
+$('prevPhoto').onclick=()=>displayPhoto(albumIndex-1);
+$('nextPhoto').onclick=()=>displayPhoto(albumIndex+1);
+viewer.onclose=()=>{swipe=null};
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+viewer.onkeydown=e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    displayPhoto(albumIndex+(e.key==='ArrowLeft'?-1:1));
+  }
+};
+photoWell.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0){swipe=null;return}
+  swipe={x:e.clientX,y:e.clientY,id:e.pointerId};
+  photoWell.setPointerCapture(e.pointerId);
+};
+photoWell.onpointercancel=()=>{swipe=null};
+photoWell.onpointerup=e=>{
+  if(!swipe||swipe.id!==e.pointerId)return;
+  const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;
+  swipe=null;
+  if(abs(dx)>42&&abs(dx)>1.4*abs(dy))displayPhoto(albumIndex+(dx<0?1:-1));
+};
 function drawFrame(i,img){
   const [x,y,w,h,a]=frames[i];
   c.save();c.translate(x,y);c.rotate(a);c.translate(-w/2,-h/2);
@@ -221,7 +355,6 @@ function background(){
   for(let i=0;i<140;i++)box(0,249+rnd()*405,W,rnd()*1.5,'#13081937');
   glow(392,248,175,'#ff8c493d');
   stereo();lamp();plant();deck();ascii();c.globalAlpha=1;
-  frames.forEach((_,i)=>drawFrame(i,images[i]||pixelScene(i)));
   c.globalCompositeOperation='screen';
   glow(420,239,77,'#ffab293e');glow(420,239,38,'#ffcf4266');glow(213,265,83,'#ffad4637');
   for(const x of [179,206,233])glow(x,211,16,'#ffb4384a',23);
@@ -243,17 +376,32 @@ function makeArm(){
   metal(-9,-18,18,30);box(-7,12,14,4,'#3f2635');metal(8,-6,16,3);box(22,-7,5,5,'#dfc2b6');
   line([-3,16,-5,20],'#ffffea',1.3);c.restore();c=ctx;
 }
-const images=[];
+const images=[],shelf=canvas(W*S,158*S);
 background();makeArm();
+const placeholders=frames.map((_,i)=>pixelScene(i));
+let shelfIndex=-1;
+function showShelf(t){
+  // Advancing three places modulo eight puts every photo in every frame.
+  const first=(floor(t/5)*frames.length)%photos.length;
+  if(first!==shelfIndex){
+    shelfIndex=first;
+    c=shelf.getContext('2d');c.setTransform(S,0,0,S,0,0);c.clearRect(0,0,W,158);
+    frames.forEach((_,i)=>{
+      const index=(first+i)%photos.length;
+      drawFrame(i,images[index]||placeholders[i]);
+      targets[i].dataset.index=index;
+      const hint=descriptions[photoOrder[index]-1]+' · Fotoğrafı aç';
+      targets[i].setAttribute('aria-label',hint);
+      targets[i].title=hint;
+    });
+    c=out;
+  }
+  c.drawImage(shelf,0,0,W,158);
+}
 photos.forEach((src,i)=>{
   const im=new Image();
   im.onload=()=>{
-    const small=canvas(40,40),ctx=small.getContext('2d');
-    const size=min(im.naturalWidth,im.naturalHeight);
-    ctx.drawImage(im,(im.naturalWidth-size)/2,(im.naturalHeight-size)/2,size,size,0,0,40,40);
-    // Some browsers treat file: images as cross-origin, which would block capture.
-    try{ctx.getImageData(0,0,1,1)}catch{return}
-    images[i]=small;c=room.getContext('2d');drawFrame(i,small);c=out;
+    images[i]=im;shelfIndex=-1;
     if(!running)render(time);
   };
   im.src=src;
@@ -347,7 +495,7 @@ function ball(t){
 }
 function render(t){
   c=out;c.setTransform(S,0,0,S,0,0);
-  c.drawImage(room,0,0,W,H);vinyl(t);ball(t);
+  c.drawImage(room,0,0,W,H);showShelf(t);vinyl(t);ball(t);
   c.save();c.shadowColor='#0c050dc0';c.shadowBlur=8;c.shadowOffsetX=7;c.shadowOffsetY=10;
   c.drawImage(arm,310,255,145,208);c.restore();
 }
@@ -371,7 +519,7 @@ function notice(message,warning=false){
 function showTransport(){
   const on=wantsPlay||running;
   toggle.classList.toggle('playing',on);
-  toggle.querySelector('span').textContent=on?'Pause':started?'Play':'Start';
+  toggle.querySelector('span').textContent=on?'Duraklat':'Oynat';
 }
 function animate(on){
   const changed=on!==running;
@@ -383,18 +531,19 @@ function animate(on){
 function audioFailure(blocked=false){
   followingAudio=false;
   if(wantsPlay)animate(true);
-  const reason=blocked?'Playback blocked. Pause and press Play to retry.':
-    url?'Cannot play this file. Choose another with Audio.':
-    'music.mp3 is missing or unreadable. Choose Audio for a local file.';
+  const reason=blocked?'Ses engellendi. Duraklatıp yeniden oynat.':
+    url?'Dosya açılamadı. Başka bir ses dosyası seç.':
+    'music.mp3 bulunamadı veya açılamadı. Ses seç ile bir dosya seçebilirsin.';
   notice(reason,true);
 }
 function start(){
-  started=wantsPlay=true;showTransport();
+  if(!started)return;
+  wantsPlay=true;showTransport();
   const id=++requestId;
   if(audio.error)audio.load();
   if(ctx)ctx.resume();
   if(!audio.paused && followingAudio)return;
-  notice('Loading '+label+'…');
+  notice('Ses yükleniyor…');
   // Call play synchronously inside the browser's user activation window.
   audio.play().catch(error=>{
     if(id===requestId && wantsPlay)audioFailure(error.name==='NotAllowedError');
@@ -404,24 +553,24 @@ function pause(){
   ++requestId;wantsPlay=false;followingAudio=false;audio.pause();animate(false);
 }
 toggle.onclick=()=>wantsPlay||running?pause():start();
-// Start and WebM have their own click handlers. Let the native click handle
-// them once, including when activated with Enter or Space.
-function firstPointer(e){
-  if(started||!e.isPrimary||e.button!==0||e.target.closest('#toggle,#record'))return;
-  if(e.type==='pointerdown'&&e.pointerType!=='mouse')return;
-  start();
+// The only way to unlock the scene is activation of one of the two answers.
+for(const option of document.querySelectorAll('#opening button')){
+  option.onclick=()=>{
+    if(started)return;
+    started=true;
+    $('opening').remove();
+    $('photoTargets').hidden=false;
+    $('controls').hidden=false;
+    start();
+    toggle.focus({preventScroll:true});
+  };
 }
-document.addEventListener('pointerdown',firstPointer);
-document.addEventListener('pointerup',firstPointer);
 document.addEventListener('keydown',e=>{
-  if(e.repeat||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||
-     ['Shift','Escape','CapsLock'].includes(e.key))return;
-  const native=e.target.closest('button,a,input,audio');
-  if(native&&(e.key==='Enter'||e.key===' '))return;
-  if(!native&&e.key===' '){
+  if(!started||viewer.open||active||e.repeat||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key===' '&&!e.target.closest('button,a,input,audio')){
     e.preventDefault();
-    if(!active)toggle.click();
-  }else if(!started)start();
+    toggle.click();
+  }
 });
 $('choose').onclick=()=>file.click();
 file.onchange=()=>{
@@ -434,9 +583,10 @@ file.onchange=()=>{
   if(resume)start();
 };
 audio.onplaying=()=>{
+  if(!started){audio.pause();return}
   if(audio.paused)return;
-  started=wantsPlay=followingAudio=true;
-  time=audio.currentTime;animate(true);notice(label);
+  wantsPlay=followingAudio=true;
+  time=audio.currentTime;animate(true);notice(url?label:'İyi ki varsın ♥');
 };
 audio.onpause=()=>{
   if(!audio.paused||audio.error)return;
@@ -446,14 +596,16 @@ audio.onpause=()=>{
 audio.onwaiting=()=>{if(!active&&!audio.error&&wantsPlay)animate(false)};
 audio.onended=()=>{followingAudio=false;if(!active){wantsPlay=false;animate(false)}};
 audio.onerror=()=>{if(audio.error&&wantsPlay)audioFailure()};
-$('expand').onclick=()=>art.requestFullscreen().catch(()=>notice('Full screen unavailable'));
-if(!art.requestFullscreen)$('expand').hidden=true;
+const stage=art.closest('.stage');
+$('expand').onclick=()=>stage.requestFullscreen().catch(()=>notice('Tam ekran kullanılamıyor.'));
+if(!stage.requestFullscreen)$('expand').hidden=true;
 const canRecord=window.MediaRecorder && art.captureStream && MediaRecorder.isTypeSupported('video/webm');
-if(!canRecord){rec.disabled=true;rec.title='WebM capture is unavailable in this browser'}
+if(!canRecord){rec.disabled=true;rec.title='Bu tarayıcı WebM kaydını desteklemiyor.'}
 function finish(){
   if(active && active.state==='recording')active.stop();
 }
 rec.onclick=()=>{
+  if(!started)return;
   if(active){finish();return}
   let stream, timer, countdown, withAudio=false;
   const cleanup=()=>{
@@ -478,19 +630,19 @@ rec.onclick=()=>{
     recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
     recorder.onstop=()=>{
       cleanup();
-      if(!parts.length){notice('Capture failed');return}
+      if(!parts.length){notice('Kayıt başarısız.');return}
       const dl=document.createElement('a');
       dl.href=URL.createObjectURL(new Blob(parts,{type:'video/webm'}));
       dl.download='ascii-pikap.webm';dl.click();setTimeout(()=>URL.revokeObjectURL(dl.href),60000);
-      if(!statusEl.classList.contains('warning'))notice('WebM saved');
+      if(!statusEl.classList.contains('warning'))notice('WebM kaydedildi.');
     };
-    recorder.onerror=()=>{cleanup();notice('Capture failed')};
+    recorder.onerror=()=>{cleanup();notice('Kayıt başarısız.')};
     recorder.start();active=recorder;animate(true);start();
     toggle.disabled=$('choose').disabled=true;rec.classList.add('live');
     let seconds=20;
-    const update=()=>rec.querySelector('span').textContent='Stop '+seconds+'s';
+    const update=()=>rec.querySelector('span').textContent='Bitir '+seconds+'s';
     update();countdown=setInterval(()=>{seconds--;update()},1000);timer=setTimeout(finish,20000);
-  }catch(err){cleanup();notice('WebM unavailable')}
+  }catch(err){cleanup();notice(location.protocol==='file:'?'Kayıt için sayfayı HTTP üzerinden aç.':'WebM kullanılamıyor.')}
 };
 </script>
 </body>
