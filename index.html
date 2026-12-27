@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#110d19">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23271a34' stroke='%23c7a7d9'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23c7a7d9'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ef703f'/%3E%3C/svg%3E">
 <title>Let It Happen · ASCII Pikap</title>
 <style>
 *{box-sizing:border-box}
@@ -26,7 +27,8 @@ svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 #toggle .pause,#toggle.playing .play{display:none}
 #toggle.playing .pause{display:block}
 footer{display:flex;align-items:center;justify-content:space-between;gap:9px;color:var(--dim);font:12px/18px Consolas,"Courier New",monospace}
-#status{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#status{min-width:0;overflow-wrap:anywhere}
+#status.warning{color:var(--gold)}
 a{color:#f5d3b0;white-space:nowrap;text-underline-offset:3px;text-decoration-color:#c0967677}a:hover{text-decoration-color:currentColor}
 audio{width:100%;height:32px;display:block;margin-top:10px}
 [hidden]{display:none!important}
@@ -43,13 +45,13 @@ audio{width:100%;height:32px;display:block;margin-top:10px}
 <button id="record" title="Save a 20-second WebM. Click again to finish early."><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg><span>WebM</span></button>
 <button id="expand" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
 </nav>
-<footer><span id="status" role="status">No audio selected</span><a href="https://www.youtube.com/watch?v=pFptt7Cargc" target="_blank" rel="noopener noreferrer">Let It Happen ↗</a></footer>
-<audio id="audio" controls hidden></audio>
+<footer><span id="status" role="status">Tap or press a key to start</span><a href="https://www.youtube.com/watch?v=pFptt7Cargc" target="_blank" rel="noopener noreferrer">Let It Happen ↗</a></footer>
+<audio id="audio" src="./music.mp3" preload="none" controls hidden></audio>
 </main>
 <script>
 'use strict';
 // Site-relative images. Each missing photo leaves one generated scene in place.
-const photos = ['./assets/photo-1.jpg','./assets/photo-2.jpg','./assets/photo-3.jpg'];
+const photos = ['./assets/photo-1.png','./assets/photo-2.png','./assets/photo-3.png'];
 const $ = id => document.getElementById(id);
 const art=$('art'), out=art.getContext('2d',{alpha:false});
 const W=490,H=656,S=2, TAU=Math.PI*2;
@@ -106,28 +108,28 @@ function drawFrame(i,img){
   c.shadowColor='#090311';c.shadowBlur=15;c.shadowOffsetY=6;
   box(0,0,w,h,'#1c0c21');c.shadowColor='transparent';
   box(1,1,w-2,h-2,hgrad(0,w,'#784342','#b57359','#572940','#d7966d'));
-  box(3,3,w-6,h-6,'#502539');box(5,5,w-10,h-10,vgrad(4,h,'#efbe96','#b27567'));
+  box(3,3,w-6,h-6,'#502539');box(5,5,w-10,h-10,vgrad(4,h,'#d4a681','#b27567'));
   box(8,8,w-16,h-19,'#27132f');c.imageSmoothingEnabled=false;
   c.drawImage(img,10,10,w-20,h-23);
   poly([10,10,w-21,10,10,h*.6],'#ffddd715');
-  line([0,h-1,w,h-1],'#4e2535',2);line([1,1,w-1,1],'#ffc090',1);
+  line([0,h-1,w,h-1],'#4e2535',2);line([1,1,w-1,1],'#c08a70',1);
   c.restore();
 }
 function plant(){
   glow(72,290,72,'#0b0612ed',23);
   poly([42,246,108,246,99,293,92,299,60,299,53,294],hgrad(42,66,'#321323','#8f383e','#af5042','#6b2531','#321222'));
   oval(75,247,34,14,'#853743');oval(75,244,33,12,'#2b121c');oval(75,243,30,10,'#140e1b');
-  for(let n=0;n<12;n++){
+  for(let n=0;n<9;n++){
     let x=68+rnd()*14,y=244,X=-10+rnd()*132,Y=80+rnd()*134;
     line([x,y,(x+X)*.5+8,(y+Y)*.5,X,Y],'#2f4945',2);
     for(let a=1;a>.11;a-=.14){
       let px=x+(X-x)*a,py=y+(Y-y)*a;
       for(let s of [-1,1]){
-        const l=10+rnd()*24,b=3+rnd()*5;
+        const l=12+rnd()*25,b=3+rnd()*4;
         c.save();c.translate(px,py);c.rotate(-1.55+s*(rnd()*1.3+.38));
-        c.fillStyle=['#163135','#122128','#234345','#10232a','#29494a','#172538'][floor(rnd()*6)];
+        c.fillStyle=['#244444','#122128','#325959','#10232a','#36575d','#172538'][floor(rnd()*6)];
         c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(.3*l,-b*1.6,l,0);c.quadraticCurveTo(l*.65,1.6*b,0,0);c.fill();
-        line([0,0,l*.6,-1,l,0],'#73a6a556',.75);c.restore();
+        line([0,0,l*.6,-1,l,0],'#73a6a585',.75);c.restore();
       }
     }
   }
@@ -187,10 +189,10 @@ function deck(){
 }
 function ascii(){
   const data=c.getImageData(0,0,W*S,H*S).data;
-  box(0,0,W,H,'#120b20a0');
+  box(0,0,W,H,'#14071e5b');
   const words='slow current loop around drift low hum echo glow stereo ';
   const chars='35vzwx/ih*!7aeLrqJ8?0{}|+&f56rn';
-  c.font='bold 8.1px Consolas,monospace';c.textBaseline='top';
+  c.font='bold 8px Consolas,monospace';c.textBaseline='top';
   for(let y=0;y<H;y+=7.6){
     let word='';
     for(let x=(y%2)-2;x<W;x+=4.82){
@@ -199,14 +201,15 @@ function ascii(){
       if(!word && rnd()<.053){let k=floor(rnd()*words.length);word=words.slice(k,k+7)}
       let ch=word?word[0]:chars[floor(rnd()*chars.length)];word=word.slice(1);
       if(light>141)ch='68003#@9'[floor(rnd()*8)];
-      const mult=(1.02+rnd()*.75)*(rnd()<.036?1.65:1);
-      const base=rnd()*14+8;
+      const mult=(.84+rnd()*.55)*(rnd()<.032?1.85:1)*(light>125?1.34:1);
+      const base=rnd()*13+4;
       c.fillStyle='rgb('+floor(r*mult+base)+','+floor(g*mult+base)+','+floor(b*mult+base*1.3)+')';
-      c.fillText(ch,x,y);
+      c.globalAlpha=light>125?.97:(.4+rnd()*.55);c.fillText(ch,x,y);
     }
   }
 }
 function background(){
+  c.globalAlpha=1;
   seed=174;
   c.setTransform(S,0,0,S,0,0);
   box(0,0,W,H,hgrad(0,W,'#362747','#301734','#572733','#41202c'));
@@ -217,9 +220,12 @@ function background(){
   box(0,248,W,H-248,vgrad(248,410,'#311824','#663039','#371827','#502431'));
   for(let i=0;i<140;i++)box(0,249+rnd()*405,W,rnd()*1.5,'#13081937');
   glow(392,248,175,'#ff8c493d');
-  stereo();lamp();plant();deck();ascii();
+  stereo();lamp();plant();deck();ascii();c.globalAlpha=1;
   frames.forEach((_,i)=>drawFrame(i,images[i]||pixelScene(i)));
-  glow(420,239,75,'#ffbe284b');glow(213,265,83,'#ffb83c26');
+  c.globalCompositeOperation='screen';
+  glow(420,239,77,'#ffab293e');glow(420,239,38,'#ffcf4266');glow(213,265,83,'#ffad4637');
+  for(const x of [179,206,233])glow(x,211,16,'#ffb4384a',23);
+  c.globalCompositeOperation='source-over';
   for(let j=0;j<12000;j++)box(rnd()*W,rnd()*H,.8,.8,'#f1cac527');
 }
 function makeArm(){
@@ -242,10 +248,13 @@ background();makeArm();
 photos.forEach((src,i)=>{
   const im=new Image();
   im.onload=()=>{
-    const small=canvas(44,44),ctx=small.getContext('2d');
+    const small=canvas(40,40),ctx=small.getContext('2d');
     const size=min(im.naturalWidth,im.naturalHeight);
-    ctx.drawImage(im,(im.naturalWidth-size)/2,(im.naturalHeight-size)/2,size,size,0,0,44,44);
-    images[i]=small;c=room.getContext("2d");drawFrame(i,small);c=out;if(!running)render(time);
+    ctx.drawImage(im,(im.naturalWidth-size)/2,(im.naturalHeight-size)/2,size,size,0,0,40,40);
+    // Some browsers treat file: images as cross-origin, which would block capture.
+    try{ctx.getImageData(0,0,1,1)}catch{return}
+    images[i]=small;c=room.getContext('2d');drawFrame(i,small);c=out;
+    if(!running)render(time);
   };
   im.src=src;
 });
@@ -283,21 +292,21 @@ function makeDisc(){
       texture[i]=pack(175+57*f+noise+60*q,43+92*f+noise+119*q,30+11*f+noise+103*q);
       continue;
     }
-    const fade=min(1,(r-.226)*6,max(0,(1-r)*7));
+    const fade=min(1,(r-.226)*6,max(0,(1-r)*6));
     const wx=x+.056*fade*sin(11*y+sin(12*x)+.6*sin(21*y+8*x));
     const wy=y+.048*fade*cos(10*x+1.8*sin(9*y)+.6*sin(17*x-8*y));
-    const d=fade*(1+.48*cos(3*a-1)+.2*sin(8*a));
+    const d=fade*(1+.38*cos(3*a-1)+.2*sin(8*a)-.39*sin(a+0.3));
     const m=r+d*(.032*sin(13*wx+10*wy)+.023*cos(19*wy-4*wx)+.019*sin(26*wx-9*wy+1.9*sin(13*wy+4*wx))+.012*sin(20*wy+19*wx));
-    const phase=TAU*(m*19+.15*sin(9*a+9*r)*fade);
-    let l=.5+.42*sin(phase)+.14*cos(phase*2+.5)+.09*sin(phase*3);
+    const phase=TAU*(m*19+.12*sin(9*a+9*r)*fade);
+    let l=.49+.43*sin(phase)+.10*cos(phase*2+.5)+.125*sin(phase*3)+.075*cos(phase*5);
     l=min(1,max(0,l))*(.84+.15*cos(5*a+2*m));
     let red=30+183*l+noise,green=15+177*l+noise,blue=40+184*l+noise;
-    const band=abs(m-.62);
-    if(band<.045){
+    const band=abs(m-.61);
+    if(band<.04){
       let mix=.5+.5*sin(a+.33),f=1-band*7;
       red=(192+21*l)*f+noise;green=(110-75*mix+22*l)*f+noise;blue=(15+50*mix+25*l)*f+noise;
     }
-    if(band>=.045 && band<.055 || r<.237){red*=.45;green*=.4;blue*=.48}
+    if(band>=.04 && band<.05 || r<.237){red*=.45;green*=.4;blue*=.48}
     texture[i]=pack(red,green,blue);
   }
 }
@@ -313,6 +322,10 @@ function vinyl(t){
   }
   dc.putImageData(pixels,0,0);
   c.drawImage(disc,31,298,dw/S,dh/S);
+  c.save();c.beginPath();c.ellipse(219,413,184,110,0,0,TAU);c.clip();
+  c.fillStyle='#ffe4f119';c.font='bold 6.5px Consolas,monospace';
+  for(let j=0;j<36;j++)c.fillText('0#03e~^54w2x3^.v7P/6,v}er)!8(8~.v2)|owr#~6?/1c}};52!^:0'.repeat(3),21-(j%8)*8,304+j*6.2);
+  c.restore();
   glow(119,354,97,'#f0d5ff19',64);glow(346,449,98,'#e3b5f318',47);
   c.save();c.translate(219,397);c.scale(1,.59);c.rotate(t*1.25);
   for(let j=0;j<30;j++){c.rotate(TAU/30);box(35,0,2,2,'#ffdbbd88')}
@@ -342,41 +355,100 @@ let running=false,time=0,last=0;
 render(0);
 function tick(now){
   if(!running)return;
-  if(now-last>=32){time+=min(.15,(now-last)/1000);last=now;render(time)}
+  if(now-last>=32){
+    time=followingAudio ? audio.currentTime : time+min(.15,(now-last)/1000);
+    last=now;render(time);
+  }
   raf=requestAnimationFrame(tick);
 }
 const audio=$('audio'),file=$('file'),toggle=$('toggle'),rec=$('record'),statusEl=$('status');
-let url='',label='No audio selected',ctx,source,bus,active=null,raf;
-function notice(message){statusEl.title=statusEl.textContent=message}
+let url='',label='music.mp3',ctx,source,bus,active=null,raf;
+let started=false,wantsPlay=false,followingAudio=false,requestId=0;
+function notice(message,warning=false){
+  statusEl.classList.toggle('warning',warning);
+  statusEl.title=statusEl.textContent=message;
+}
+function showTransport(){
+  const on=wantsPlay||running;
+  toggle.classList.toggle('playing',on);
+  toggle.querySelector('span').textContent=on?'Pause':started?'Play':'Start';
+}
 function animate(on){
-  if(on===running)return;
-  running=on;toggle.classList.toggle('playing',on);
-  toggle.querySelector('span').textContent=on?'Pause':'Start';
+  const changed=on!==running;
+  running=on;showTransport();
+  if(!changed)return;
   cancelAnimationFrame(raf);
   if(on){last=performance.now();raf=requestAnimationFrame(tick)}
 }
-function start(){
-  animate(true);
-  if(url){
-    if(ctx)ctx.resume();
-    audio.play().catch(()=>notice('Audio blocked · use Play below'));
-  }else notice('Silent · choose audio');
+function audioFailure(blocked=false){
+  followingAudio=false;
+  if(wantsPlay)animate(true);
+  const reason=blocked?'Playback blocked. Pause and press Play to retry.':
+    url?'Cannot play this file. Choose another with Audio.':
+    'music.mp3 is missing or unreadable. Choose Audio for a local file.';
+  notice(reason,true);
 }
-function pause(){animate(false);audio.pause()}
-toggle.onclick=()=>running?pause():start();
+function start(){
+  started=wantsPlay=true;showTransport();
+  const id=++requestId;
+  if(audio.error)audio.load();
+  if(ctx)ctx.resume();
+  if(!audio.paused && followingAudio)return;
+  notice('Loading '+label+'…');
+  // Call play synchronously inside the browser's user activation window.
+  audio.play().catch(error=>{
+    if(id===requestId && wantsPlay)audioFailure(error.name==='NotAllowedError');
+  });
+}
+function pause(){
+  ++requestId;wantsPlay=false;followingAudio=false;audio.pause();animate(false);
+}
+toggle.onclick=()=>wantsPlay||running?pause():start();
+// Start and WebM have their own click handlers. Let the native click handle
+// them once, including when activated with Enter or Space.
+function firstPointer(e){
+  if(started||!e.isPrimary||e.button!==0||e.target.closest('#toggle,#record'))return;
+  if(e.type==='pointerdown'&&e.pointerType!=='mouse')return;
+  start();
+}
+document.addEventListener('pointerdown',firstPointer);
+document.addEventListener('pointerup',firstPointer);
+document.addEventListener('keydown',e=>{
+  if(e.repeat||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||
+     ['Shift','Escape','CapsLock'].includes(e.key))return;
+  const native=e.target.closest('button,a,input,audio');
+  if(native&&(e.key==='Enter'||e.key===' '))return;
+  if(!native&&e.key===' '){
+    e.preventDefault();
+    if(!active)toggle.click();
+  }else if(!started)start();
+});
 $('choose').onclick=()=>file.click();
 file.onchange=()=>{
   const song=file.files[0];if(!song)return;
+  const resume=wantsPlay||running;
+  pause();
   if(url)URL.revokeObjectURL(url);
   url=URL.createObjectURL(song);audio.src=url;audio.hidden=false;
   label=song.name;notice(label);file.value='';
-  if(running)start();
+  if(resume)start();
 };
-audio.onplaying=()=>{animate(true);notice(label)};
-audio.onerror=()=>notice('Audio unavailable · try another file');
+audio.onplaying=()=>{
+  if(audio.paused)return;
+  started=wantsPlay=followingAudio=true;
+  time=audio.currentTime;animate(true);notice(label);
+};
+audio.onpause=()=>{
+  if(!audio.paused||audio.error)return;
+  followingAudio=false;
+  if(!active){wantsPlay=false;animate(false)}
+};
+audio.onwaiting=()=>{if(!active&&!audio.error&&wantsPlay)animate(false)};
+audio.onended=()=>{followingAudio=false;if(!active){wantsPlay=false;animate(false)}};
+audio.onerror=()=>{if(audio.error&&wantsPlay)audioFailure()};
 $('expand').onclick=()=>art.requestFullscreen().catch(()=>notice('Full screen unavailable'));
 if(!art.requestFullscreen)$('expand').hidden=true;
-const canRecord=window.MediaRecorder && art.captureStream;
+const canRecord=window.MediaRecorder && art.captureStream && MediaRecorder.isTypeSupported('video/webm');
 if(!canRecord){rec.disabled=true;rec.title='WebM capture is unavailable in this browser'}
 function finish(){
   if(active && active.state==='recording')active.stop();
@@ -392,7 +464,7 @@ rec.onclick=()=>{
   };
   try{
     stream=art.captureStream(30);
-    if(url&&!audio.error){
+    if(!audio.error){
       if(!ctx){
         ctx=new AudioContext();bus=ctx.createMediaStreamDestination();
         source=ctx.createMediaElementSource(audio);source.connect(ctx.destination);source.connect(bus);
@@ -410,10 +482,10 @@ rec.onclick=()=>{
       const dl=document.createElement('a');
       dl.href=URL.createObjectURL(new Blob(parts,{type:'video/webm'}));
       dl.download='ascii-pikap.webm';dl.click();setTimeout(()=>URL.revokeObjectURL(dl.href),60000);
-      notice('WebM saved');
+      if(!statusEl.classList.contains('warning'))notice('WebM saved');
     };
     recorder.onerror=()=>{cleanup();notice('Capture failed')};
-    recorder.start();active=recorder;start();
+    recorder.start();active=recorder;animate(true);start();
     toggle.disabled=$('choose').disabled=true;rec.classList.add('live');
     let seconds=20;
     const update=()=>rec.querySelector('span').textContent='Stop '+seconds+'s';
